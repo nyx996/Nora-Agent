@@ -11,17 +11,25 @@ import { ToolMessage } from "@langchain/core/messages";
 import { optimizePromptTool, evaluatePromptTool } from "../tools/promptOptimizer.js";
 import { generateMemePromptTool, analyzeTradingNarrativeTool } from "../tools/memeAndTrading.js";
 import { launchTokenClankerTool, checkWalletBalanceTool, postToFarcasterTool } from "../tools/onchainActions.js";
+import { bankrLaunchTokenTool, bankrSwapTool, bankrBalanceTool } from "../tools/bankrActions.js";
 import { PROMPTFORGE_SYSTEM_PROMPT } from "../prompts/systemPrompts.js";
 
 // All available tools
 export const ALL_TOOLS = [
+  // Prompt tools
   optimizePromptTool,
   evaluatePromptTool,
+  // Content & alpha tools
   generateMemePromptTool,
   analyzeTradingNarrativeTool,
+  // Onchain — Clanker direct
   launchTokenClankerTool,
   checkWalletBalanceTool,
   postToFarcasterTool,
+  // Onchain — BankrBot via Farcaster
+  bankrLaunchTokenTool,
+  bankrSwapTool,
+  bankrBalanceTool,
 ];
 
 // Tool executor map
@@ -36,20 +44,30 @@ async function invokeToolSafe(
 }
 
 const TOOL_MAP: Record<string, ToolFn> = {
+  // Prompt tools
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   optimize_prompt: (args) => invokeToolSafe((a) => optimizePromptTool.invoke(a as any), args),
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   evaluate_prompt: (args) => invokeToolSafe((a) => evaluatePromptTool.invoke(a as any), args),
+  // Content & alpha tools
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   generate_meme_prompt: (args) => invokeToolSafe((a) => generateMemePromptTool.invoke(a as any), args),
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   analyze_trading_narrative: (args) => invokeToolSafe((a) => analyzeTradingNarrativeTool.invoke(a as any), args),
+  // Onchain — Clanker direct
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   launch_token_clanker: (args) => invokeToolSafe((a) => launchTokenClankerTool.invoke(a as any), args),
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   check_wallet_balance: (args) => invokeToolSafe((a) => checkWalletBalanceTool.invoke(a as any), args),
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   post_to_farcaster: (args) => invokeToolSafe((a) => postToFarcasterTool.invoke(a as any), args),
+  // Onchain — BankrBot via Farcaster
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  bankr_launch_token: (args) => invokeToolSafe((a) => bankrLaunchTokenTool.invoke(a as any), args),
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  bankr_swap: (args) => invokeToolSafe((a) => bankrSwapTool.invoke(a as any), args),
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  bankr_balance: (args) => invokeToolSafe((a) => bankrBalanceTool.invoke(a as any), args),
 };
 
 // State definition
