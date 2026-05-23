@@ -1,0 +1,44 @@
+{
+  "name": "nora-agent",
+  "version": "1.0.0",
+  "description": "Nora Agent — Prompt Engineer × Onchain Agent on Base",
+  "main": "dist/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start": "node -r ts-node/register src/main.ts",
+    "server": "node -r ts-node/register src/server.ts",
+    "dev": "ts-node src/main.ts",
+    "dev:server": "ts-node src/server.ts",
+    "compile": "tsc && node dist/main.js"
+  },
+  "keywords": [
+    "prompt-engineering",
+    "langchain",
+    "langgraph",
+    "base",
+    "onchain-agent",
+    "coinbase",
+    "farcaster",
+    "clanker"
+  ],
+  "author": "PromptForge",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.9.1"
+  },
+  "dependencies": {
+    "@coinbase/coinbase-sdk": "^0.25.0",
+    "@langchain/anthropic": "^1.4.0",
+    "@langchain/core": "^1.1.48",
+    "@langchain/langgraph": "^1.3.2",
+    "@langchain/openai": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "langchain": "^1.4.2",
+    "openai": "^6.39.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "viem": "^2.50.4",
+    "zod": "^4.4.3"
+  }
+}
